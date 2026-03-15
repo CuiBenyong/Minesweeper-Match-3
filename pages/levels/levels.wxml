@@ -1,0 +1,52 @@
+<!-- 关卡选择页 -->
+<view class="container">
+  <text class="page-title">选择关卡</text>
+
+  <scroll-view scroll-y class="levels-scroll">
+    <view class="levels-grid">
+      <view
+        wx:for="{{levels}}"
+        wx:key="id"
+        class="level-card {{item.unlocked ? 'unlocked' : 'locked'}} {{item.id <= 3 ? 'easy' : item.id <= 6 ? 'medium' : item.id <= 9 ? 'hard' : 'extreme'}}"
+        bindtap="onSelectLevel"
+        data-level="{{item.id}}"
+      >
+        <!-- 锁定状态 -->
+        <view class="lock-overlay" wx:if="{{!item.unlocked}}">
+          <text class="lock-icon">🔒</text>
+        </view>
+
+        <!-- 关卡信息 -->
+        <view class="level-header">
+          <text class="level-num">第{{item.id}}关</text>
+          <view class="stars-row">
+            <text wx:for="{{3}}" wx:for-item="star" wx:key="*this"
+                  class="star {{star < item.stars ? 'star-on' : 'star-off'}}">★</text>
+          </view>
+        </view>
+
+        <text class="level-name">{{item.name}}</text>
+        <text class="level-desc">{{item.description}}</text>
+
+        <view class="level-info">
+          <view class="info-tag">
+            <text>{{item.rows}}×{{item.cols}}</text>
+          </view>
+          <view class="info-tag mine-tag">
+            <text>💣{{item.mines}}</text>
+          </view>
+          <view class="info-tag life-tag">
+            <text>❤️{{item.lives}}</text>
+          </view>
+          <view class="info-tag time-tag" wx:if="{{item.timeLimit > 0}}">
+            <text>⏱️{{item.timeLimit}}s</text>
+          </view>
+        </view>
+
+        <view class="best-score" wx:if="{{item.bestScore > 0}}">
+          <text>最高分: {{item.bestScore}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

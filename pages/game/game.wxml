@@ -1,0 +1,162 @@
+<!-- 游戏页面 -->
+<view class="game-container">
+  <!-- 顶部信息栏 -->
+  <view class="top-bar">
+    <view class="bar-item">
+      <text class="bar-label">第{{levelId}}关</text>
+      <text class="bar-value level-name">{{levelConfig.name}}</text>
+    </view>
+    <view class="bar-item">
+      <text class="bar-label">生命</text>
+      <text class="bar-value lives">
+        <text wx:for="{{livesArray}}" wx:key="*this" class="heart {{item ? 'alive' : 'dead'}}">{{item ? '❤️' : '🖤'}}</text>
+      </text>
+    </view>
+    <view class="bar-item" wx:if="{{levelConfig.timeLimit > 0}}">
+      <text class="bar-label">时间</text>
+      <text class="bar-value timer {{timeLeft < 30 ? 'time-warning' : ''}}">{{timeDisplay}}</text>
+    </view>
+  </view>
+
+  <!-- 分数和进度 -->
+  <view class="progress-bar">
+    <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    <text class="progress-text">剩余 {{remainingPairs}} 对</text>
+  </view>
+
+  <!-- 游戏棋盘 -->
+  <view class="board-wrapper">
+    <view class="board" style="grid-template-columns: repeat({{levelConfig.cols}}, 1fr);">
+      <view
+        wx:for="{{flatBoard}}"
+        wx:key="index"
+        class="cell {{item.revealed ? 'revealed' : 'hidden'}} {{item.matched ? 'matched' : ''}} {{item.selected ? 'selected' : ''}} {{item.flagged ? 'flagged' : ''}} {{item.exploded ? 'exploded' : ''}} {{item.hinted ? 'hinted' : ''}}"
+        style="{{item.revealed && item.value > 0 ? 'background-color:' + item.color + ';' : ''}}"
+        data-row="{{item.row}}"
+        data-col="{{item.col}}"
+        bindtap="onCellTap"
+        bindlongpress="onCellLongPress"
+      >
+        <view class="cell-inner">
+          <block wx:if="{{item.matched}}">
+            <!-- 已消除 -->
+          </block>
+          <block wx:elif="{{item.flagged && !item.revealed}}">
+            <text class="cell-text flag">🚩</text>
+          </block>
+          <block wx:elif="{{item.revealed}}">
+            <block wx:if="{{item.value === -1}}">
+              <text class="cell-text mine">💣</text>
+            </block>
+            <block wx:elif="{{item.value > 0}}">
+              <text class="cell-text number">{{item.display}}</text>
+            </block>
+          </block>
+          <block wx:else>
+            <text class="cell-text cover">?</text>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- 连接线 Canvas -->
+    <canvas
+      wx:if="{{showPath}}"
+      canvas-id="pathCanvas"
+      id="pathCanvas"
+      class="path-canvas"
+      style="width: {{canvasWidth}}px; height: {{canvasHeight}}px; left: {{canvasLeft}}px; top: {{canvasTop}}px;"
+    ></canvas>
+  </view>
+
+  <!-- 底部工具栏 -->
+  <view class="bottom-bar">
+    <view class="tool-btn hint-btn {{hintCount <= 0 ? 'disabled' : ''}}" bindtap="onHint">
+      <text class="tool-icon">💡</text>
+      <text class="tool-text">提示({{hintCount}})</text>
+    </view>
+    <view class="tool-btn shuffle-btn" bindtap="onShuffle">
+      <text class="tool-icon">🔀</text>
+      <text class="tool-text">重排</text>
+    </view>
+    <view class="tool-btn pause-btn" bindtap="onPause">
+      <text class="tool-icon">⏸️</text>
+      <text class="tool-text">暂停</text>
+    </view>
+  </view>
+
+  <!-- 暂停弹窗 -->
+  <view class="modal-overlay" wx:if="{{paused}}" catchtap="onResume">
+    <view class="modal-content pause-modal" catchtap="">
+      <text class="modal-title">游戏暂停</text>
+      <view class="pause-btn-group">
+        <view class="modal-btn resume-btn" bindtap="onResume">
+          <text>继续游戏</text>
+        </view>
+        <view class="modal-btn restart-btn" bindtap="onRestart">
+          <text>重新开始</text>
+        </view>
+        <view class="modal-btn quit-btn" bindtap="onQuit">
+          <text>返回菜单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 胜利弹窗 -->
+  <view class="modal-overlay" wx:if="{{gameWon}}">
+    <view class="modal-content win-modal" catchtap="">
+      <text class="win-title">🎉 恭喜过关！</text>
+      <text class="win-level">第{{levelId}}关 - {{levelConfig.name}}</text>
+
+      <view class="win-stars">
+        <text wx:for="{{3}}" wx:key="*this"
+              class="win-star {{item < stars ? 'star-on' : 'star-off'}}">★</text>
+      </view>
+
+      <view class="win-stats">
+        <view class="stat-item">
+          <text class="stat-label">得分</text>
+          <text class="stat-value">{{finalScore}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">用时</text>
+          <text class="stat-value">{{timeUsedDisplay}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">踩雷</text>
+          <text class="stat-value">{{mineHits}}次</text>
+        </view>
+      </view>
+
+      <view class="win-btn-group">
+        <view class="modal-btn next-btn" bindtap="onNextLevel" wx:if="{{levelId < 10}}">
+          <text>下一关</text>
+        </view>
+        <view class="modal-btn restart-btn" bindtap="onRestart">
+          <text>再玩一次</text>
+        </view>
+        <view class="modal-btn quit-btn" bindtap="onQuit">
+          <text>返回菜单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 失败弹窗 -->
+  <view class="modal-overlay" wx:if="{{gameLost}}">
+    <view class="modal-content lose-modal" catchtap="">
+      <text class="lose-title">💥 闯关失败</text>
+      <text class="lose-reason">{{loseReason}}</text>
+
+      <view class="lose-btn-group">
+        <view class="modal-btn restart-btn" bindtap="onRestart">
+          <text>重新挑战</text>
+        </view>
+        <view class="modal-btn quit-btn" bindtap="onQuit">
+          <text>返回菜单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

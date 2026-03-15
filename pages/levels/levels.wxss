@@ -1,0 +1,140 @@
+/* 关卡选择页样式 */
+.page-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #f39c12;
+  margin: 20rpx 0 30rpx;
+}
+
+.levels-scroll {
+  height: 85vh;
+  width: 100%;
+}
+
+.levels-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  padding: 0 30rpx 40rpx;
+}
+
+.level-card {
+  position: relative;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+
+.level-card:active {
+  transform: scale(0.97);
+}
+
+.level-card.easy {
+  background: linear-gradient(135deg, #2d4a3e, #1a3a2e);
+  border-left: 8rpx solid #2ecc71;
+}
+
+.level-card.medium {
+  background: linear-gradient(135deg, #4a3d2d, #3a2e1a);
+  border-left: 8rpx solid #f39c12;
+}
+
+.level-card.hard {
+  background: linear-gradient(135deg, #4a2d2d, #3a1a1a);
+  border-left: 8rpx solid #e74c3c;
+}
+
+.level-card.extreme {
+  background: linear-gradient(135deg, #3d2d4a, #2e1a3a);
+  border-left: 8rpx solid #9b59b6;
+}
+
+.level-card.locked {
+  opacity: 0.5;
+}
+
+.lock-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.lock-icon {
+  font-size: 60rpx;
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.level-num {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.stars-row {
+  display: flex;
+  gap: 4rpx;
+}
+
+.star {
+  font-size: 32rpx;
+}
+
+.star-on {
+  color: #f1c40f;
+}
+
+.star-off {
+  color: #555;
+}
+
+.level-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ecf0f1;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.level-desc {
+  font-size: 24rpx;
+  color: #95a5a6;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.level-info {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.info-tag {
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.info-tag text {
+  font-size: 22rpx;
+  color: #bdc3c7;
+}
+
+.best-score {
+  margin-top: 12rpx;
+}
+
+.best-score text {
+  font-size: 22rpx;
+  color: #f1c40f;
+}

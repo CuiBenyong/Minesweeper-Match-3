@@ -1,0 +1,386 @@
+/* 游戏页面样式 */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 16rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部信息栏 */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 20rpx;
+  background: rgba(44, 62, 80, 0.8);
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bar-label {
+  font-size: 20rpx;
+  color: #95a5a6;
+}
+
+.bar-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ecf0f1;
+}
+
+.level-name {
+  color: #f39c12;
+}
+
+.timer {
+  color: #2ecc71;
+}
+
+.time-warning {
+  color: #e74c3c;
+  animation: blink 0.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.heart {
+  font-size: 24rpx;
+}
+
+/* 进度条 */
+.progress-bar {
+  height: 36rpx;
+  background: rgba(44, 62, 80, 0.6);
+  border-radius: 18rpx;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 16rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2ecc71, #27ae60);
+  border-radius: 18rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20rpx;
+  color: white;
+  font-weight: bold;
+}
+
+/* 游戏棋盘 */
+.board-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.board {
+  display: grid;
+  gap: 6rpx;
+  padding: 12rpx;
+  background: rgba(44, 62, 80, 0.4);
+  border-radius: 16rpx;
+  width: 100%;
+  max-width: 720rpx;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.cell.hidden {
+  background: linear-gradient(135deg, #34495e, #2c3e50);
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+.cell.hidden:active {
+  transform: scale(0.92);
+}
+
+.cell.revealed {
+  box-shadow: inset 0 2rpx 6rpx rgba(0, 0, 0, 0.2);
+}
+
+.cell.matched {
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.4s ease;
+}
+
+.cell.selected {
+  box-shadow: 0 0 0 4rpx #f1c40f, 0 0 20rpx rgba(241, 196, 15, 0.5);
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+.cell.flagged {
+  background: linear-gradient(135deg, #e67e22, #d35400);
+}
+
+.cell.exploded {
+  background: #e74c3c;
+  animation: explode 0.5s ease;
+}
+
+.cell.hinted {
+  box-shadow: 0 0 0 4rpx #2ecc71, 0 0 20rpx rgba(46, 204, 113, 0.5);
+  animation: hintPulse 1s ease-in-out 3;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hintPulse {
+  0%, 100% { box-shadow: 0 0 0 4rpx #2ecc71, 0 0 10rpx rgba(46, 204, 113, 0.3); }
+  50% { box-shadow: 0 0 0 6rpx #2ecc71, 0 0 30rpx rgba(46, 204, 113, 0.6); }
+}
+
+.cell-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.cell-text {
+  font-weight: bold;
+}
+
+.cell-text.cover {
+  font-size: 32rpx;
+  color: #7f8c8d;
+}
+
+.cell-text.number {
+  font-size: 32rpx;
+  color: white;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+.cell-text.mine {
+  font-size: 36rpx;
+}
+
+.cell-text.flag {
+  font-size: 32rpx;
+}
+
+/* 连接线画布 */
+.path-canvas {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 底部工具栏 */
+.bottom-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+  margin-top: 16rpx;
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 32rpx;
+  border-radius: 16rpx;
+  background: rgba(44, 62, 80, 0.8);
+  transition: transform 0.15s;
+}
+
+.tool-btn:active {
+  transform: scale(0.92);
+}
+
+.tool-btn.disabled {
+  opacity: 0.4;
+}
+
+.tool-icon {
+  font-size: 40rpx;
+}
+
+.tool-text {
+  font-size: 22rpx;
+  color: #bdc3c7;
+  margin-top: 4rpx;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-content {
+  width: 580rpx;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  text-align: center;
+}
+
+.pause-modal {
+  background: #2c3e50;
+}
+
+.win-modal {
+  background: linear-gradient(135deg, #1a3a2e, #2d4a3e);
+  border: 2rpx solid #2ecc71;
+}
+
+.lose-modal {
+  background: linear-gradient(135deg, #3a1a1a, #4a2d2d);
+  border: 2rpx solid #e74c3c;
+}
+
+.modal-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ecf0f1;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+/* 胜利弹窗 */
+.win-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #f1c40f;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.win-level {
+  font-size: 28rpx;
+  color: #95a5a6;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.win-stars {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.win-star {
+  font-size: 64rpx;
+}
+
+.star-on {
+  color: #f1c40f;
+}
+
+.star-off {
+  color: #555;
+}
+
+.win-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #95a5a6;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ecf0f1;
+}
+
+/* 失败弹窗 */
+.lose-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #e74c3c;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.lose-reason {
+  font-size: 28rpx;
+  color: #95a5a6;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+/* 弹窗按钮 */
+.pause-btn-group, .win-btn-group, .lose-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.modal-btn {
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-btn text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.resume-btn, .next-btn {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.restart-btn {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.quit-btn {
+  background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+}
