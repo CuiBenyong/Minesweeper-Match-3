@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="header">
+    <text class="page-title">选择关卡</text>
+  </view>
+
+  <view class="levels-grid">
+    <view
+      wx:for="{{levels}}"
+      wx:key="id"
+      class="level-card {{unlockedLevels.indexOf(item.id) >= 0 ? 'unlocked' : 'locked'}}"
+      bindtap="onSelectLevel"
+      data-id="{{item.id}}"
+    >
+      <view class="level-num">{{item.id}}</view>
+      <view class="level-name">{{item.name}}</view>
+      <view class="level-desc">{{item.desc}}</view>
+      <view class="stars-row">
+        <text class="star {{bestScores[item.id] >= 1 ? 'active' : ''}}">★</text>
+        <text class="star {{bestScores[item.id] >= 2 ? 'active' : ''}}">★</text>
+        <text class="star {{bestScores[item.id] >= 3 ? 'active' : ''}}">★</text>
+      </view>
+      <view class="lock-overlay" wx:if="{{unlockedLevels.indexOf(item.id) < 0}}">
+        <text class="lock-icon">🔒</text>
+      </view>
+    </view>
+  </view>
+</view>

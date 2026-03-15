@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="title-area">
+    <view class="mine-icon">💣</view>
+    <view class="title">扫雷连连看</view>
+    <view class="subtitle">Minesweeper Match</view>
+  </view>
+
+  <view class="menu">
+    <view class="menu-btn start-btn" bindtap="onStart">
+      <text class="btn-icon">🎮</text>
+      <text class="btn-text">开始游戏</text>
+    </view>
+    <view class="menu-btn help-btn" bindtap="onHelp">
+      <text class="btn-icon">📖</text>
+      <text class="btn-text">游戏说明</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text class="version">v1.0.0</text>
+  </view>
+
+  <!-- 游戏说明弹窗 -->
+  <view class="modal-mask" wx:if="{{showHelp}}" bindtap="onCloseHelp">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">游戏说明</view>
+      <view class="help-section">
+        <view class="help-item">
+          <text class="help-num">1</text>
+          <text class="help-text">点击揭开方块，找到相同图案的配对</text>
+        </view>
+        <view class="help-item">
+          <text class="help-num">2</text>
+          <text class="help-text">两个相同图案之间可用不超过两次转弯的路径连接即可消除</text>
+        </view>
+        <view class="help-item">
+          <text class="help-num">3</text>
+          <text class="help-text">数字方块提示周围地雷数量，避免踩到地雷</text>
+        </view>
+        <view class="help-item">
+          <text class="help-num">4</text>
+          <text class="help-text">踩到地雷将失去一条生命，3条命用完则游戏结束</text>
+        </view>
+        <view class="help-item">
+          <text class="help-num">5</text>
+          <text class="help-text">在限定时间内消除所有配对方块即可过关</text>
+        </view>
+        <view class="help-item">
+          <text class="help-num">6</text>
+          <text class="help-text">剩余时间越多，获得的星数越多</text>
+        </view>
+      </view>
+      <view class="modal-close" bindtap="onCloseHelp">知道了</view>
+    </view>
+  </view>
+</view>

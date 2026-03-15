@@ -1,0 +1,95 @@
+<wxs module="utils">
+  module.exports = {
+    formatTime: function(seconds) {
+      var m = Math.floor(seconds / 60);
+      var s = seconds % 60;
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+  };
+</wxs>
+
+<view class="game-page">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar">
+    <view class="status-item">
+      <text class="status-label">关卡</text>
+      <text class="status-value">{{levelId}}</text>
+    </view>
+    <view class="status-item">
+      <text class="status-label">💣</text>
+      <text class="status-value">{{levelConfig.mines}}</text>
+    </view>
+    <view class="status-item time {{timeLeft <= 30 ? 'warning' : ''}}">
+      <text class="status-label">⏱️</text>
+      <text class="status-value">{{utils.formatTime(timeLeft)}}</text>
+    </view>
+    <view class="status-item">
+      <text class="status-label">❤️</text>
+      <text class="status-value">{{lives}}</text>
+    </view>
+    <view class="status-item">
+      <text class="status-label">✨</text>
+      <text class="status-value">{{score}}</text>
+    </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-bar">
+    <view class="progress-fill" style="width: {{totalPairs > 0 ? (matchedPairs / totalPairs * 100) : 0}}%"></view>
+    <text class="progress-text">{{matchedPairs}}/{{totalPairs}}</text>
+  </view>
+
+  <!-- 游戏棋盘 -->
+  <view class="board-container">
+    <view class="board" style="width: {{cols * cellSize}}px;">
+      <view wx:for="{{board}}" wx:for-item="row" wx:for-index="rowIdx" wx:key="rowIdx" class="board-row">
+        <view
+          wx:for="{{row}}"
+          wx:for-item="cell"
+          wx:for-index="colIdx"
+          wx:key="colIdx"
+          class="cell {{cell.revealed ? 'revealed' : ''}} {{cell.matched ? 'matched' : ''}} {{cell.selected ? 'selected' : ''}} {{cell.flagged ? 'flagged' : ''}} {{cell.type === -1 && cell.revealed ? 'mine' : ''}}"
+          style="width: {{cellSize}}px; height: {{cellSize}}px; font-size: {{cellSize * 0.5}}px;"
+          bindtap="onCellTap"
+          bindlongpress="onCellLongPress"
+          data-row="{{rowIdx}}"
+          data-col="{{colIdx}}"
+        >
+          <block wx:if="{{cell.matched}}">
+            <!-- 已消除 - 空白 -->
+          </block>
+          <block wx:elif="{{cell.flagged && !cell.revealed}}">
+            <text class="cell-text">🚩</text>
+          </block>
+          <block wx:elif="{{!cell.revealed}}">
+            <text class="cell-text cover-text">?</text>
+          </block>
+          <block wx:elif="{{cell.type === -1}}">
+            <text class="cell-text">💣</text>
+          </block>
+          <block wx:else>
+            <text class="cell-icon">{{cell.icon}}</text>
+            <text class="mine-count mine-{{cell.mineCount}}" wx:if="{{cell.mineCount > 0}}">{{cell.mineCount}}</text>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部工具栏 -->
+  <view class="toolbar">
+    <view class="tool-btn" bindtap="onHint">
+      <text class="tool-icon">💡</text>
+      <text class="tool-label">提示({{hintCount}})</text>
+    </view>
+    <view class="tool-btn" bindtap="onRestart">
+      <text class="tool-icon">🔄</text>
+      <text class="tool-label">重来</text>
+    </view>
+  </view>
+
+  <!-- 连线效果 (用CSS模拟) -->
+  <view class="combo-display" wx:if="{{combo > 1}}">
+    <text class="combo-text">{{combo}} 连击！</text>
+  </view>
+</view>

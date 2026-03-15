@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="result-card">
+    <!-- 胜利 -->
+    <block wx:if="{{isWin}}">
+      <view class="result-icon">🎉</view>
+      <view class="result-title win">恭喜过关！</view>
+      <view class="level-name">第{{levelId}}关 - {{levelName}}</view>
+
+      <view class="stars-display">
+        <text class="big-star {{stars >= 1 ? 'active' : ''}}">★</text>
+        <text class="big-star center {{stars >= 2 ? 'active' : ''}}">★</text>
+        <text class="big-star {{stars >= 3 ? 'active' : ''}}">★</text>
+      </view>
+
+      <view class="stats">
+        <view class="stat-row">
+          <text class="stat-label">得分</text>
+          <text class="stat-value">{{score}}</text>
+        </view>
+        <view class="stat-row">
+          <text class="stat-label">剩余时间</text>
+          <text class="stat-value">{{timeLeft}}秒</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 失败 -->
+    <block wx:else>
+      <view class="result-icon">😢</view>
+      <view class="result-title lose">挑战失败</view>
+      <view class="level-name">第{{levelId}}关 - {{levelName}}</view>
+      <view class="fail-reason">{{reason}}</view>
+
+      <view class="stats">
+        <view class="stat-row">
+          <text class="stat-label">得分</text>
+          <text class="stat-value">{{score}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 按钮区 -->
+    <view class="buttons">
+      <view class="btn retry-btn" bindtap="onRetry">
+        <text>🔄 再试一次</text>
+      </view>
+      <view class="btn next-btn" wx:if="{{isWin && hasNextLevel}}" bindtap="onNextLevel">
+        <text>➡️ 下一关</text>
+      </view>
+      <view class="btn levels-btn" bindtap="onBackToLevels">
+        <text>📋 选择关卡</text>
+      </view>
+      <view class="btn home-btn" bindtap="onBackToHome">
+        <text>🏠 返回首页</text>
+      </view>
+    </view>
+  </view>
+</view>

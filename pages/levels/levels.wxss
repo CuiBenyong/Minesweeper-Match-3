@@ -1,0 +1,94 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  text-align: center;
+  padding: 30rpx 0 40rpx;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #f39c12;
+}
+
+.levels-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  justify-content: center;
+}
+
+.level-card {
+  width: 320rpx;
+  background: #2c3e50;
+  border-radius: 20rpx;
+  padding: 30rpx 24rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6rpx 16rpx rgba(0,0,0,0.3);
+  transition: transform 0.1s;
+}
+
+.level-card:active {
+  transform: scale(0.96);
+}
+
+.level-card.locked {
+  opacity: 0.6;
+}
+
+.level-num {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #f39c12;
+  margin-bottom: 8rpx;
+}
+
+.level-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ecf0f1;
+  margin-bottom: 8rpx;
+}
+
+.level-desc {
+  font-size: 22rpx;
+  color: #95a5a6;
+  line-height: 1.4;
+  margin-bottom: 16rpx;
+}
+
+.stars-row {
+  display: flex;
+  gap: 8rpx;
+}
+
+.star {
+  font-size: 32rpx;
+  color: #555;
+}
+
+.star.active {
+  color: #f1c40f;
+}
+
+.lock-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lock-icon {
+  font-size: 64rpx;
+}

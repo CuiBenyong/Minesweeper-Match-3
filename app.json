@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/levels/levels",
+    "pages/game/game",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#2c3e50",
+    "navigationBarTitleText": "扫雷连连看",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#ecf0f1",
+    "backgroundTextStyle": "dark"
+  },
+  "sitemapLocation": "sitemap.json"
+}
